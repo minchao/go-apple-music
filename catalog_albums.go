@@ -13,6 +13,7 @@ type AlbumAttributes struct {
 	Copyright      string          `json:"copyright"`
 	EditorialNotes *EditorialNotes `json:"editorialNotes,omitempty"`
 	GenreNames     []string        `json:"genreNames"`
+	IsCompilation  bool            `json:"isCompilation"`
 	IsComplete     bool            `json:"isComplete"`
 	IsSingle       bool            `json:"isSingle"`
 	Name           string          `json:"name"`

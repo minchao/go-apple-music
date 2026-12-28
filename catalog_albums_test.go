@@ -2,6 +2,7 @@ package applemusic
 
 import (
 	"context"
+	"encoding/json"
 	"net/http"
 	"reflect"
 	"testing"
@@ -250,4 +251,14 @@ var albums = &Albums{
 			Type: "albums",
 		},
 	},
+}
+
+func TestAlbumCompilation(t *testing.T) {
+	var album Album
+	if err := json.Unmarshal([]byte(`{"attributes":{"isCompilation":true}}`), &album); err != nil {
+		t.Fatal(err)
+	}
+	if !album.Attributes.IsCompilation {
+		t.Error("expected a compilation album")
+	}
 }
