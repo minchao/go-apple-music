@@ -58,7 +58,7 @@ func ParsePKCS8PrivateKeyFromPEM(key []byte) (*ecdsa.PrivateKey, error) {
 
 	var block *pem.Block
 	if block, _ = pem.Decode(key); block == nil {
-		return nil, errors.New("Invalid Key: Key must be PEM encoded PKCS8 private key")
+		return nil, errors.New("invalid key: key must be PEM encoded PKCS8 private key")
 	}
 
 	var parsedKey interface{}
@@ -69,7 +69,7 @@ func ParsePKCS8PrivateKeyFromPEM(key []byte) (*ecdsa.PrivateKey, error) {
 	var pkey *ecdsa.PrivateKey
 	var ok bool
 	if pkey, ok = parsedKey.(*ecdsa.PrivateKey); !ok {
-		return nil, errors.New("Key is not a valid PKCS8 private key")
+		return nil, errors.New("key is not a valid PKCS8 private key")
 	}
 
 	return pkey, nil

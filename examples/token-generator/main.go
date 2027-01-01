@@ -3,7 +3,6 @@ package main
 import (
 	"flag"
 	"fmt"
-	"io/ioutil"
 	"os"
 
 	"github.com/minchao/go-apple-music/token"
@@ -47,7 +46,7 @@ func main() {
 		secret = []byte(pk)
 	} else {
 		var err error
-		secret, err = ioutil.ReadFile(pkFile)
+		secret, err = os.ReadFile(pkFile)
 		if err != nil {
 			fmt.Fprintln(os.Stderr, err)
 			os.Exit(1)
@@ -67,6 +66,6 @@ func main() {
 		os.Exit(1)
 	}
 
-	fmt.Fprintf(os.Stdout, "-----APPLE MUSIC API TOKEN-----\n%s\n", t)
-	fmt.Fprintf(os.Stdout, "-----CURL EXAMPLE-----\ncurl -v -H 'Authorization: Bearer %s' https://api.music.apple.com/v1/storefronts/tw\n", t)
+	fmt.Printf("-----APPLE MUSIC API TOKEN-----\n%s\n", t)
+	fmt.Printf("-----CURL EXAMPLE-----\ncurl -v -H 'Authorization: Bearer %s' https://api.music.apple.com/v1/storefronts/tw\n", t)
 }
