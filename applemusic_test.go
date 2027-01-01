@@ -4,7 +4,7 @@ import (
 	"context"
 	"encoding/json"
 	"fmt"
-	"io/ioutil"
+	"io"
 	"net/http"
 	"net/http/httptest"
 	"net/url"
@@ -62,7 +62,7 @@ func testFormValues(t *testing.T, r *http.Request, values values) {
 }
 
 func testJsonBodyValues(t *testing.T, r *http.Request, j []byte) {
-	body, _ := ioutil.ReadAll(r.Body)
+	body, _ := io.ReadAll(r.Body)
 	var got map[string]interface{}
 	_ = json.Unmarshal(body, &got)
 
@@ -165,7 +165,7 @@ func TestNewRequest(t *testing.T) {
 	}
 
 	// test that body was JSON encoded
-	body, _ := ioutil.ReadAll(req.Body)
+	body, _ := io.ReadAll(req.Body)
 	if got, want := string(body), outBody; got != want {
 		t.Errorf("NewRequest(%q) Body is %v, want %v", inBody, got, want)
 	}
@@ -233,7 +233,7 @@ func TestDo(t *testing.T) {
 		if m := "GET"; m != r.Method {
 			t.Errorf("Request method = %v, want %v", r.Method, m)
 		}
-		fmt.Fprint(w, `{"A":"a"}`)
+		_, _ = fmt.Fprint(w, `{"A":"a"}`)
 	})
 
 	req, _ := client.NewRequest("GET", "/", nil)
@@ -283,7 +283,7 @@ func TestCheckResponse(t *testing.T) {
 	res := &http.Response{
 		Request:    &http.Request{},
 		StatusCode: http.StatusBadRequest,
-		Body: ioutil.NopCloser(strings.NewReader(`{
+		Body: io.NopCloser(strings.NewReader(`{
   "errors": [
     {
       "id": "ID",
@@ -329,7 +329,7 @@ func TestCheckResponse_noBody(t *testing.T) {
 	res := &http.Response{
 		Request:    &http.Request{},
 		StatusCode: http.StatusBadRequest,
-		Body:       ioutil.NopCloser(strings.NewReader("")),
+		Body:       io.NopCloser(strings.NewReader("")),
 	}
 
 	err := CheckResponse(res).(*ErrorResponse)
@@ -353,7 +353,7 @@ func TestCheckResponse_statusUnauthorized(t *testing.T) {
 			URL:    u,
 		},
 		StatusCode: http.StatusUnauthorized,
-		Body:       ioutil.NopCloser(strings.NewReader("Unauthorized")),
+		Body:       io.NopCloser(strings.NewReader("Unauthorized")),
 	}
 
 	err := CheckResponse(res)
@@ -372,7 +372,7 @@ func TestCheckResponse_statusTooManyRequests(t *testing.T) {
 	res := &http.Response{
 		Request:    &http.Request{},
 		StatusCode: http.StatusTooManyRequests,
-		Body:       ioutil.NopCloser(strings.NewReader(`{"message":"API capacity exceeded"}`)),
+		Body:       io.NopCloser(strings.NewReader(`{"message":"API capacity exceeded"}`)),
 	}
 
 	err := CheckResponse(res)

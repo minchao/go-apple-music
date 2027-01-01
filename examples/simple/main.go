@@ -37,5 +37,5 @@ func main() {
 		os.Exit(1)
 	}
 
-	fmt.Fprintf(os.Stdout, "result: %+v\n", storefronts)
+	fmt.Printf("result: %+v\n", storefronts)
 }
