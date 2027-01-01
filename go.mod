@@ -1,6 +1,6 @@
 module github.com/minchao/go-apple-music
 
-go 1.13
+go 1.18
 
 require (
 	github.com/golang-jwt/jwt v3.2.1+incompatible
